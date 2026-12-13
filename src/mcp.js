@@ -263,7 +263,7 @@ class PursrMCPServer {
       },
       {
         name: "pursr_session_close",
-        description: "Close a persistent browser session and release its browser process.",
+        description: "Close a persistent session. In CDP mode, close its tab and disconnect from the browser. In headless or visible mode, close the browser launched for the session.",
         inputSchema: {
           type: "object", properties: { sessionId: { type: "string" } }, required: ["sessionId"],
         },

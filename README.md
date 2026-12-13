@@ -355,7 +355,26 @@ chrome --remote-debugging-port=9222 --user-data-dir=/tmp/pursr-chrome
 }
 ```
 
-Pursr opens a new tab in Chrome's default context, preserving that profile's cookies and login state. Closing the Pursr session disconnects without terminating the owner browser.
+Pursr opens a new tab in Chrome's default context. That tab shares the
+profile's cookies and site data, so use a dedicated review profile. The
+`storageState` option applies when Pursr creates a new context in headless or
+visible mode.
+
+##### Capture a preview in an externally managed Chromium browser
+
+For a hosted Chromium browser, pass its full browser-level CDP WebSocket URL
+as `cdpUrl`, including any query parameters. A [Cloudbrowser virtual
+browser](https://cloudbrowser.tv/virtual-browser) is one way to get an
+authenticated endpoint. Use a trusted, private MCP client. Supply the URL from a
+secret at runtime and keep it out of saved prompts, transcripts and shared logs.
+Use a preview URL reachable from the browser's network.
+
+Call `pursr_session_open` with `mode: "cdp"`, `sessionId: "remote-review"`, the
+preview `url`, and the private `cdpUrl`. Set `visual: true` if you want Pursr's
+cursor and click markers. Call `pursr_screenshot` with
+`{"sessionId":"remote-review"}` to receive a PNG. Once you're finished, pass the
+same arguments to `pursr_session_close`. This closes the tab opened by Pursr
+and disconnects its client. Existing tabs and the underlying browser stay open.
 
 ### Exposed Resources
 
